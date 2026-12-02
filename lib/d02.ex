@@ -14,9 +14,8 @@ defmodule D02 do
     ~c"rvbgyo"
     |> Enum.reduce([], fn char, acc ->
       count = Map.get(freq, char, 0)
-      [acc | List.duplicate(char, count)]
+      acc ++ List.duplicate(char, count)
     end)
-    |> List.flatten()
     |> p1()
   end
 
