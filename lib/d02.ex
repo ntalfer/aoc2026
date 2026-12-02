@@ -22,14 +22,7 @@ defmodule D02 do
 
   defp travel(next_char, {curr_pos, dist}) do
     {_, next_pos} = List.keyfind(@wp, next_char, 0)
-
-    d =
-      if(curr_pos == next_pos) do
-        6
-      else
-        rem(next_pos - curr_pos + @wp_count, @wp_count)
-      end
-
+    d = rem(next_pos - curr_pos - 1 + @wp_count, @wp_count) + 1
     {next_pos, dist + d}
   end
 end
